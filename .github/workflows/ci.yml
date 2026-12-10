@@ -11,7 +11,8 @@ on:
 
 # Jobs
 jobs:
-  build:
+  example_job:
+    #Environnement de travail
     runs-on: ubuntu-slim
     steps:
       #step example
