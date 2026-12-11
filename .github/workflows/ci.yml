@@ -37,8 +37,17 @@ jobs:
   build_docker_image:
     runs-on: ubuntu-latest
     steps:
+
+      # 0 . Recuperer le code source via l'action checkout
+
       - uses: actions/checkout@v4
-      - name: Verifier la validité du dockerfile
+
+      - name: 1. Verifier la validité du dockerfile
         run: docker build --check .
-      - name: Construire l'image docker
+
+      - name: 2. Construire l'image docker
         run: docker build -t api:v1 .
+
+      - name: 3. Pousser l'image sur docker hub
+        run: git push api:v1
+
