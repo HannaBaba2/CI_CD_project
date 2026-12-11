@@ -54,6 +54,6 @@ jobs:
           username: ${{ secrets.DOCKER_HUB_USERNAME}}
           password: ${{ secrets.DOCKER_HUB_PASSWORD}}
 
-      - name: 4. Pousser l'image sur docker hub
+      - name: 4. Pousser l image sur docker hub
         run: git push api:v1
 
