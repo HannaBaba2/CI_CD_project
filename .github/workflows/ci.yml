@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-      # 0 . Recuperer le code source via l'action checkout
+      - name: 0 . Recuperer le code source via l'action checkout
 
       - uses: actions/checkout@v4
 
@@ -48,6 +48,12 @@ jobs:
       - name: 2. Construire l'image docker
         run: docker build -t api:v1 .
 
-      - name: 3. Pousser l'image sur docker hub
+      - name: 3. Se connecter à docker hub
+        users: docker/login-action@v4
+        with: 
+          username: ${{ secrets.DOCKER_HUB_USERNAME}}
+          password: ${{ secrets.DOCKER_HUB_PASSWORD}}
+
+      - name: 4. Pousser l'image sur docker hub
         run: git push api:v1
 
