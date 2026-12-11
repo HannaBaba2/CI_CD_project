@@ -49,11 +49,11 @@ jobs:
         run: docker build -t api:v1 .
 
       - name: 3. Se connecter à docker hub
-        users: docker/login-action@v4
+        uses: docker/login-action@v4
         with: 
           username: ${{ secrets.DOCKER_HUB_USERNAME}}
           password: ${{ secrets.DOCKER_HUB_PASSWORD}}
 
-      - name: 4. Pousser l image sur docker hub
+      - name: 4. Pousser l' image sur docker hub
         run: git push api:v1
 
